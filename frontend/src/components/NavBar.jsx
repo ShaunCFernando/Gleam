@@ -12,6 +12,7 @@ const LINKS = [
   { to: "/quiz", label: "Take the Quiz" },
   { to: "/build", label: "Build a Routine" },
   { to: "/catalog", label: "Browse Shelf" },
+  { to: "/experience", label: "The Ritual" },
 ];
 
 function DesktopLink({ link, isActive }) {
