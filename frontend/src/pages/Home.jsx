@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Droplets, Flower2, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -148,6 +148,7 @@ function FeaturedProducts() {
 
 export default function Home() {
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
 
   const heroRef = useRef(null);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
@@ -250,7 +251,7 @@ export default function Home() {
           <motion.img
             src={HERO_IMAGE}
             alt="Applying facial serum as part of a skincare routine"
-            style={{ y: heroImageY }}
+            style={{ y: reduceMotion ? "0%" : heroImageY }}
             className="absolute inset-0 h-[130%] w-full object-cover object-[50%_20%]"
           />
           <span className="absolute bottom-3 right-3 rounded-full bg-foreground/35 px-2.5 py-1 text-[10px] text-background backdrop-blur-sm">
@@ -302,7 +303,7 @@ export default function Home() {
           <motion.img
             src={HYDRATION_IMAGE}
             alt="Hands applying lotion as part of a hydration routine"
-            style={{ y: hydrationImageY }}
+            style={{ y: reduceMotion ? "0%" : hydrationImageY }}
             className="absolute inset-0 h-[130%] w-full object-cover"
           />
           <span className="absolute bottom-3 right-3 rounded-full bg-foreground/35 px-2.5 py-1 text-[10px] text-background backdrop-blur-sm">
