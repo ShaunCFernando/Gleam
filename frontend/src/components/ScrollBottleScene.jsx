@@ -1,7 +1,7 @@
 import { Environment, Sparkles, useTexture } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
@@ -13,6 +13,7 @@ import {
   createTubeBodyGeometry,
   TUBE_NECK_TOP_Y,
 } from "@/components/scene/tubeGeometry";
+import { cn } from "@/lib/utils";
 
 // Scroll progress (0-1) is a framer-motion MotionValue updating outside React's
 // render cycle. Mirror it into a plain ref so R3F's useFrame can read it every
@@ -428,10 +429,61 @@ function PhaseText({ scrollYProgress, range, side, eyebrow, title, body }) {
   );
 }
 
+// Static, non-scroll-jacking stand-in for the Three.js scene shown when
+// prefers-reduced-motion is on: same four product beats as PHASE_TEXT,
+// stacked in normal document flow with an ordinary whileInView entrance
+// (covered by <MotionConfig reducedMotion="user"> in main.jsx) instead of a
+// per-frame scroll-driven animation.
+function StaticPhaseBlock({ phase, index }) {
+  const reverse = index % 2 === 1;
+  return (
+    <div className="grid grid-cols-1 items-center gap-10 px-6 py-16 sm:px-12 sm:py-20 lg:grid-cols-2 lg:px-16">
+      <div
+        className={cn(
+          "relative flex h-[320px] items-center justify-center overflow-hidden rounded-2xl bg-secondary/40 sm:h-[400px]",
+          reverse && "lg:order-2"
+        )}
+      >
+        <motion.img
+          src={labelImg}
+          alt="Torriden Dive-In Soothing Cream"
+          initial={{ opacity: 0, scale: 1.04 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="h-full w-full object-contain p-10"
+        />
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className={cn("max-w-md", reverse && "lg:order-1")}
+      >
+        <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">{phase.eyebrow}</div>
+        <h2 className="mt-3 font-serif-display text-3xl leading-tight sm:text-4xl">{phase.title}</h2>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">{phase.body}</p>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function ScrollBottleScene() {
+  const reduceMotion = useReducedMotion();
   const wrapperRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ["start start", "end end"] });
   const progressRef = useProgressRef(scrollYProgress);
+
+  if (reduceMotion) {
+    return (
+      <div className="bg-background">
+        {PHASE_TEXT.map((phase, i) => (
+          <StaticPhaseBlock key={phase.title} phase={phase} index={i} />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div ref={wrapperRef} className="relative h-[500vh] bg-background">

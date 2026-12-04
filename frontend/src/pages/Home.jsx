@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Droplets, Flower2, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -148,10 +148,11 @@ function FeaturedProducts() {
 
 export default function Home() {
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
 
   const heroRef = useRef(null);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroImageY = useTransform(heroProgress, [0, 1], ["-6%", "6%"]);
+  const heroImageY = useTransform(heroProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
 
   const pillarsRef = useRef(null);
   const { scrollYProgress: pillarsProgress } = useScroll({ target: pillarsRef, offset: ["start end", "end center"] });
@@ -161,7 +162,7 @@ export default function Home() {
     target: hydrationRef,
     offset: ["start end", "start center"],
   });
-  const hydrationImageY = useTransform(hydrationProgress, [0, 1], ["-6%", "6%"]);
+  const hydrationImageY = useTransform(hydrationProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
 
   const heroLine1 = ["Korean", "skincare,"];
   const heroLine2 = ["translated", "for", "you."];

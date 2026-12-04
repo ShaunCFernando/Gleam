@@ -121,9 +121,16 @@ rather than introducing a different easing/timing language:
   hover/tap feedback and layout transitions (`layoutId` underlines,
   `AnimatePresence` exits).
 - Respect `prefers-reduced-motion`: plain CSS animations/transitions
-  are zeroed globally in `styles.css`, and Framer Motion is covered by
-  `<MotionConfig reducedMotion="user">` wrapping `<App />` in
-  `main.jsx` — don't add animations that bypass either mechanism.
+  are zeroed globally in `styles.css`, and Framer Motion's declarative
+  `animate`/transition API is covered by `<MotionConfig
+  reducedMotion="user">` wrapping `<App />` in `main.jsx`. Neither
+  mechanism touches scroll-linked `useScroll`/`useTransform` values —
+  those are derived values, not animations, so `MotionConfig` does
+  nothing for them. Any scroll-driven parallax or scroll-jacked motion
+  must explicitly call `useReducedMotion()` and either hold the
+  transform at its resting value or swap in a static/non-scroll-jacked
+  alternative when it's true — see `IngredientMarquee.jsx` (and
+  `FeatureRow.jsx`/`ScrollBottleScene.jsx`) for the pattern to follow.
 
 ## Avoid generic AI aesthetic
 
