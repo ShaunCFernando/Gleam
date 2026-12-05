@@ -1,11 +1,12 @@
 import { Environment, Sparkles, useTexture } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import labelImg from "@/assets/torriden-label.jpg";
+import PageContainer from "@/components/PageContainer";
 import {
   createCapGeometry,
   createNozzleHoleGeometry,
@@ -428,7 +429,7 @@ function PhaseText({ scrollYProgress, range, side, eyebrow, title, body }) {
   );
 }
 
-export default function ScrollBottleScene() {
+function AnimatedExperience() {
   const wrapperRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ["start start", "end end"] });
   const progressRef = useProgressRef(scrollYProgress);
@@ -457,4 +458,37 @@ export default function ScrollBottleScene() {
       </div>
     </div>
   );
+}
+
+// Non-WebGL, non-scroll-jacked fallback for prefers-reduced-motion: the same
+// four beats as AnimatedExperience's PHASE_TEXT, stacked in normal page flow
+// with declarative scroll-entrance motion (covered by MotionConfig's
+// reducedMotion="user", so it stays safe here).
+function StaticExperience() {
+  return (
+    <section className="bg-background py-20 sm:py-24">
+      <PageContainer className="max-w-xl">
+        <div className="flex flex-col gap-16 sm:gap-20">
+          {PHASE_TEXT.map((phase) => (
+            <motion.div
+              key={phase.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">{phase.eyebrow}</div>
+              <h2 className="mt-2 font-serif-display text-3xl leading-tight sm:text-4xl">{phase.title}</h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{phase.body}</p>
+            </motion.div>
+          ))}
+        </div>
+      </PageContainer>
+    </section>
+  );
+}
+
+export default function ScrollBottleScene() {
+  const reduceMotion = useReducedMotion();
+  return reduceMotion ? <StaticExperience /> : <AnimatedExperience />;
 }
