@@ -222,10 +222,10 @@ export default function About() {
           </div>
           <h2 className="mt-3 font-serif-display text-2xl sm:text-4xl">Matched, not guessed.</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Every product the quiz recommends comes from a small, hand-tagged catalog. Each one
-            is checked for skin type fit, targeted concerns, and whether it's safe for reactive
-            skin. Tell us your skin reacts easily, and anything with strong actives is excluded
-            outright, not just pushed further down the list.
+            Every product the quiz recommends comes from a hand-tagged catalog, vetted product by
+            product. Each one is checked for skin type fit, targeted concerns, and whether it's
+            safe for reactive skin. Tell us your skin reacts easily, and anything with strong
+            actives is excluded outright, not just pushed further down the list.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             The wider catalog you can browse also includes real products pulled from{" "}
