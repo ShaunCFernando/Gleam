@@ -29,6 +29,7 @@ export default function FeatureRow({
         <motion.img
           src={image}
           alt={imageAlt}
+          loading="lazy"
           style={{ y }}
           className="absolute inset-0 h-[130%] w-full object-cover"
         />

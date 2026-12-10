@@ -302,6 +302,7 @@ export default function Home() {
           <motion.img
             src={HYDRATION_IMAGE}
             alt="Hands applying lotion as part of a hydration routine"
+            loading="lazy"
             style={{ y: hydrationImageY }}
             className="absolute inset-0 h-[130%] w-full object-cover"
           />
