@@ -1,7 +1,7 @@
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import or_
+from sqlalchemy import case, or_
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
@@ -46,7 +46,15 @@ def list_products(
             )
         )
     if concern:
-        query = query.filter(models.Product.concerns.any(concern))
+        # Soft re-rank, not a hard filter: external products always have empty
+        # `concerns` (by design, never quiz-matched), so filtering them out
+        # here could zero out an entire result page, violating the
+        # "never returns an empty list" requirement. Sort concern-matches
+        # first instead, keeping everything else that still passed the other
+        # filters above, ranked after.
+        query = query.order_by(
+            case((models.Product.concerns.any(concern), 0), else_=1)
+        )
     if max_price is not None:
         query = query.filter(models.Product.price <= max_price)
 
