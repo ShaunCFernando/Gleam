@@ -71,6 +71,7 @@ export default function Catalog() {
   const [offset, setOffset] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [fallbackInfo, setFallbackInfo] = useState(null);
 
   // Guards against a slow "load more" response landing after the filters have
   // since changed, which would otherwise append stale-filter results onto a
@@ -108,12 +109,14 @@ export default function Catalog() {
         source: curatedOnly ? "curated" : undefined,
         limit: PAGE_SIZE,
         offset: 0,
+        fallback: true,
       })
         .then((data) => {
           if (filterEpochRef.current !== epoch || !mountedRef.current) return;
-          setProducts(data);
+          setProducts(data.products);
           setOffset(0);
-          setHasMore(data.length === PAGE_SIZE);
+          setHasMore(!data.fallback_applied && data.products.length === PAGE_SIZE);
+          setFallbackInfo(data.fallback_applied ? data.relaxed_filters : null);
         })
         .catch((err) => {
           if (filterEpochRef.current !== epoch || !mountedRef.current) return;
@@ -235,6 +238,12 @@ export default function Catalog() {
 
       {products && products.length === 0 && (
         <p className="mt-16 text-center text-muted-foreground">No products match those filters.</p>
+      )}
+
+      {products && products.length > 0 && fallbackInfo && (
+        <p className="mt-8 text-sm text-muted-foreground">
+          No exact matches for your filters — showing the closest products instead.
+        </p>
       )}
 
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

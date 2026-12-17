@@ -30,6 +30,12 @@ class ProductOut(BaseModel):
         from_attributes = True
 
 
+class ProductListOut(BaseModel):
+    products: list[ProductOut]
+    fallback_applied: bool
+    relaxed_filters: list[str]
+
+
 class QuizAnswers(BaseModel):
     skin_type: Literal["oily", "dry", "combination", "normal"]
     sensitivity: Literal["yes", "somewhat", "no"]
