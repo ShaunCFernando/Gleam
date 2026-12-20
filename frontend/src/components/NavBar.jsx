@@ -71,6 +71,8 @@ export default function NavBar() {
           className="rounded-md sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav-menu"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -91,6 +93,7 @@ export default function NavBar() {
         {open && (
           <motion.nav
             key="mobile-menu"
+            id="mobile-nav-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
