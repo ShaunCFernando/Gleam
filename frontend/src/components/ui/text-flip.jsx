@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -6,11 +6,13 @@ import { cn } from "@/lib/utils";
 /** Cycles through `words`, animating the pill's width and the word's blur/slide-in. */
 export function TextFlip({ words, interval = 2200, className }) {
   const [index, setIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [words.length, interval]);
+  }, [words.length, interval, prefersReducedMotion]);
 
   return (
     <motion.span
