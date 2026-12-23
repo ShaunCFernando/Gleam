@@ -177,7 +177,7 @@ export default function Catalog() {
         </div>
 
         <Select value={category} onValueChange={setCategory}>
-          <SelectTrigger className="w-[168px]">
+          <SelectTrigger className="w-[168px]" aria-label="Filter by category">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -190,7 +190,7 @@ export default function Catalog() {
         </Select>
 
         <Select value={skinType} onValueChange={setSkinType}>
-          <SelectTrigger className="w-[168px]">
+          <SelectTrigger className="w-[168px]" aria-label="Filter by skin type">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -203,7 +203,7 @@ export default function Catalog() {
         </Select>
 
         <Select value={concern} onValueChange={setConcern}>
-          <SelectTrigger className="w-[168px]">
+          <SelectTrigger className="w-[168px]" aria-label="Filter by concern">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -216,7 +216,7 @@ export default function Catalog() {
         </Select>
 
         <Select value={sort} onValueChange={setSort}>
-          <SelectTrigger className="w-[188px]">
+          <SelectTrigger className="w-[188px]" aria-label="Sort products by">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

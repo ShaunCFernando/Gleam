@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
 import PageContainer from "@/components/PageContainer";
@@ -40,6 +40,19 @@ function DesktopLink({ link, isActive }) {
 export default function NavBar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const toggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   return (
     <motion.header
@@ -67,6 +80,7 @@ export default function NavBar() {
         </nav>
 
         <motion.button
+          ref={toggleRef}
           whileTap={{ scale: 0.9 }}
           className="rounded-md sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           onClick={() => setOpen((v) => !v)}
