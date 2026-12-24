@@ -52,6 +52,7 @@ export default function Build() {
   const dialogRef = useRef(null);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
       mountedRef.current = false;
     };

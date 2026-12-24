@@ -87,6 +87,7 @@ export default function Quiz() {
   const advanceTimeoutRef = useRef(null);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
       mountedRef.current = false;
       if (advanceTimeoutRef.current) {

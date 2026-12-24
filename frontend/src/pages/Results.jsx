@@ -22,6 +22,7 @@ export default function Results() {
   const copiedTimeoutRef = useRef(null);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
       mountedRef.current = false;
       if (copiedTimeoutRef.current) {
