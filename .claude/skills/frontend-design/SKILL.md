@@ -125,6 +125,45 @@ rather than introducing a different easing/timing language:
   `<MotionConfig reducedMotion="user">` wrapping `<App />` in
   `main.jsx` — don't add animations that bypass either mechanism.
 
+### Scroll-driven cinematics
+
+Two established patterns for scroll-linked motion, picked by how much
+of the viewport the effect owns. Reuse one of these idioms instead of
+inventing a new scroll-animation approach from scratch.
+
+- **Parallax image drift** (lighter, page-level — see `Home.jsx`'s
+  hero and hydration sections): a `ref` on the section container +
+  `useScroll({ target: ref, offset: [...] })` + `useTransform(progress,
+  [0, 1], ["-6%", "6%"])` applied as `style={{ y }}` on an image sized
+  taller than its frame (`h-[130%]`) inside an `overflow-hidden`
+  wrapper, so the image drifts with scroll instead of sitting static.
+  Pair with `ConvergeWord`'s word-scatter idiom for hero/section
+  titles: each word gets `useTransform(scrollYProgress, ...)` on `x`,
+  scaled by its distance from a center word index, so the headline
+  scatters or converges as the section scrolls (`mode="enter"` for
+  below-the-fold sections, `mode="exit"` for content already in view
+  on load).
+- **Full scroll-jacked sequences** (heavier, dedicated-experience — see
+  `ScrollBottleScene.jsx`): a tall wrapper (`h-[500vh]`) with an inner
+  `sticky top-0 h-screen` viewport, driven by one `useScroll({ target:
+  wrapperRef, offset: ["start start", "end end"] })` 0-1 progress
+  value. Named phases are derived from that single value with small
+  local helpers (`localProgress(p, start, end)`, `hat(p, start, end,
+  blend)` for fade-in/hold/fade-out, `damp` for critically-damped
+  easing toward a target) rather than separate `useScroll` calls per
+  beat. Text beats (`PhaseText`) key their `opacity`/`y` off the same
+  progress value via scroll-range `useTransform`s. If a non-React
+  render loop needs the scroll position every frame (e.g. r3f's
+  `useFrame`), mirror the MotionValue into a plain ref with
+  `useMotionValueEvent(scrollYProgress, "change", ...)` (see
+  `useProgressRef`) instead of routing it through React state.
+- **Mandatory reduced-motion fallback**: any scroll-jacked or
+  parallax-heavy sequence must branch on `useReducedMotion()` and
+  render a plain, non-scroll-jacked `StaticExperience`-style
+  alternative — same content, stacked in normal page flow, entrances
+  via ordinary `whileInView` — never ship the scroll-jacked version
+  without this fallback.
+
 ## Avoid generic AI aesthetic
 
 This is a warm, editorial, Korean-skincare-shelf brand — not a SaaS
