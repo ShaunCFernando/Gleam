@@ -347,19 +347,26 @@ export default function Home() {
       {/* ---------- FINAL CTA ---------- */}
       <div className="bg-primary py-20 text-primary-foreground">
         <PageContainer className="text-center">
-          <h2 className="font-serif-display text-3xl sm:text-4xl">Five questions, one routine.</h2>
-          <p className="mx-auto mt-3 max-w-[42ch] text-primary-foreground/80">
-            Tell us about your skin and we'll match you to real, curated products. Matched, not
-            guessed.
-          </p>
-          <Button
-            size="lg"
-            variant="outline"
-            className="mt-7 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
-            onClick={() => navigate("/quiz")}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5 }}
           >
-            Get started
-          </Button>
+            <h2 className="font-serif-display text-3xl sm:text-4xl">Five questions, one routine.</h2>
+            <p className="mx-auto mt-3 max-w-[42ch] text-primary-foreground/80">
+              Tell us about your skin and we'll match you to real, curated products. Matched, not
+              guessed.
+            </p>
+            <Button
+              size="lg"
+              variant="outline"
+              className="mt-7 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
+              onClick={() => navigate("/quiz")}
+            >
+              Get started
+            </Button>
+          </motion.div>
         </PageContainer>
       </div>
     </div>

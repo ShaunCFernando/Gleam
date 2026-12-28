@@ -160,14 +160,21 @@ export default function About() {
 
       {/* ---------- HANBANG INTRO ---------- */}
       <PageContainer className="max-w-3xl py-16">
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          Hanbang is Korean traditional herbal medicine, the same body of knowledge behind
-          ginseng tea and mugwort baths. Korean cosmetic labs took those same botanicals, ginseng
-          root, rice water, centella asiatica, mugwort, licorice root, and reformulated them
-          alongside modern dermatology instead of throwing tradition out to make room for it.
-          That's the throughline in almost everything on this shelf: old ingredients, tested and
-          adapted rather than replaced.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Hanbang is Korean traditional herbal medicine, the same body of knowledge behind
+            ginseng tea and mugwort baths. Korean cosmetic labs took those same botanicals, ginseng
+            root, rice water, centella asiatica, mugwort, licorice root, and reformulated them
+            alongside modern dermatology instead of throwing tradition out to make room for it.
+            That's the throughline in almost everything on this shelf: old ingredients, tested and
+            adapted rather than replaced.
+          </p>
+        </motion.div>
       </PageContainer>
 
       {/* ---------- LAYERING / ROUTINE LINEUP ---------- */}
@@ -218,46 +225,60 @@ export default function About() {
       {/* ---------- METHODOLOGY BAND ---------- */}
       <div className="bg-secondary py-20">
         <PageContainer className="max-w-3xl">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
-            <BadgeCheck className="h-4 w-4" /> How we build your routine
-          </div>
-          <h2 className="mt-3 font-serif-display text-2xl sm:text-4xl">Matched, not guessed.</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Every product the quiz recommends comes from a small, hand-tagged catalog. Each one
-            is checked for skin type fit, targeted concerns, and whether it's safe for reactive
-            skin. Tell us your skin reacts easily, and anything with strong actives is excluded
-            outright, not just pushed further down the list.
-          </p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            The wider catalog you can browse also includes real products pulled from{" "}
-            <a
-              href="https://world.openbeautyfacts.org"
-              target="_blank"
-              rel="noreferrer"
-              className="underline decoration-border underline-offset-2 hover:text-primary"
-            >
-              Open Beauty Facts
-            </a>
-            , an open cosmetics database. Those are there so you can browse with real photos, but
-            since nobody has published verified skin type or sensitivity data for them, they
-            never factor into your personal match.
-          </p>
-          <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
-            <Layers className="h-4 w-4" /> Fewer, better-vetted picks beat a bigger, unverified pile.
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
+              <BadgeCheck className="h-4 w-4" /> How we build your routine
+            </div>
+            <h2 className="mt-3 font-serif-display text-2xl sm:text-4xl">Matched, not guessed.</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Every product the quiz recommends comes from a small, hand-tagged catalog. Each one
+              is checked for skin type fit, targeted concerns, and whether it's safe for reactive
+              skin. Tell us your skin reacts easily, and anything with strong actives is excluded
+              outright, not just pushed further down the list.
+            </p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              The wider catalog you can browse also includes real products pulled from{" "}
+              <a
+                href="https://world.openbeautyfacts.org"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-border underline-offset-2 hover:text-primary"
+              >
+                Open Beauty Facts
+              </a>
+              , an open cosmetics database. Those are there so you can browse with real photos, but
+              since nobody has published verified skin type or sensitivity data for them, they
+              never factor into your personal match.
+            </p>
+            <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+              <Layers className="h-4 w-4" /> Fewer, better-vetted picks beat a bigger, unverified pile.
+            </div>
+          </motion.div>
         </PageContainer>
       </div>
 
       {/* ---------- CTA ---------- */}
       <PageContainer className="max-w-3xl py-20 text-center">
-        <FlaskConical className="mx-auto h-8 w-8 text-primary" strokeWidth={1.5} />
-        <h2 className="mt-4 font-serif-display text-2xl sm:text-3xl">See it in action.</h2>
-        <p className="mx-auto mt-3 max-w-[46ch] text-muted-foreground">
-          Five questions and you'll have a routine built around your actual skin.
-        </p>
-        <Button size="lg" className="mt-7" onClick={() => navigate("/quiz")}>
-          Take the quiz
-        </Button>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <FlaskConical className="mx-auto h-8 w-8 text-primary" strokeWidth={1.5} />
+          <h2 className="mt-4 font-serif-display text-2xl sm:text-3xl">See it in action.</h2>
+          <p className="mx-auto mt-3 max-w-[46ch] text-muted-foreground">
+            Five questions and you'll have a routine built around your actual skin.
+          </p>
+          <Button size="lg" className="mt-7" onClick={() => navigate("/quiz")}>
+            Take the quiz
+          </Button>
+        </motion.div>
       </PageContainer>
     </div>
   );
