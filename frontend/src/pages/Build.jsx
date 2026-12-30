@@ -50,6 +50,7 @@ export default function Build() {
   const [search, setSearch] = useState("");
   const mountedRef = useRef(true);
   const dialogRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -114,7 +115,7 @@ export default function Build() {
   useEffect(() => {
     if (!openCategory) return;
     function handleKeyDown(e) {
-      if (e.key === "Escape") setOpenCategory(null);
+      if (e.key === "Escape") closeDialog();
       // Trap Tab within the dialog so focus can't escape to the page behind it.
       if (e.key === "Tab" && dialogRef.current) {
         const focusable = dialogRef.current.querySelectorAll(
@@ -137,9 +138,20 @@ export default function Build() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [openCategory]);
 
+  function openPicker(category, triggerEl) {
+    triggerRef.current = triggerEl ?? null;
+    setOpenCategory(category);
+  }
+
+  function closeDialog() {
+    const trigger = triggerRef.current;
+    setOpenCategory(null);
+    trigger?.focus?.();
+  }
+
   function selectProduct(category, product) {
     setPicks((prev) => ({ ...prev, [category]: product }));
-    setOpenCategory(null);
+    closeDialog();
     setSearch("");
   }
 
@@ -182,7 +194,7 @@ export default function Build() {
       </AnimatePresence>
 
       <div className="mt-8">
-        <RoutinePath steps={STEPS} picks={picks} onChoose={setOpenCategory} onRemove={removeProduct} />
+        <RoutinePath steps={STEPS} picks={picks} onChoose={openPicker} onRemove={removeProduct} />
       </div>
 
       <AnimatePresence>
@@ -209,7 +221,7 @@ export default function Build() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 pt-16 sm:pt-24"
-            onClick={() => setOpenCategory(null)}
+            onClick={() => closeDialog()}
           >
             <motion.div
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -225,7 +237,7 @@ export default function Build() {
             >
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-serif-display text-xl">Choose a {openStepLabel.toLowerCase()}</h2>
-                <Button size="icon" variant="ghost" aria-label="Close" onClick={() => setOpenCategory(null)}>
+                <Button size="icon" variant="ghost" aria-label="Close" onClick={() => closeDialog()}>
                   <X className="h-4 w-4" />
                 </Button>
               </div>

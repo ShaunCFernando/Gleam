@@ -119,7 +119,7 @@ function StepRow({ step, index, pick, isActive, side, onChoose, onRemove, rowRef
               )}
 
               <div className={cn("mt-3 flex gap-2", alignRight && "justify-end")}>
-                <Button size="sm" variant="ghost" onClick={() => onChoose(step.category)}>
+                <Button size="sm" variant="ghost" onClick={(e) => onChoose(step.category, e.currentTarget)}>
                   Change
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => onRemove(step.category)}>
@@ -132,7 +132,7 @@ function StepRow({ step, index, pick, isActive, side, onChoose, onRemove, rowRef
           <motion.button
             whileTap={{ scale: 0.99 }}
             type="button"
-            onClick={() => onChoose(step.category)}
+            onClick={(e) => onChoose(step.category, e.currentTarget)}
             className={cn(
               "flex min-w-0 flex-1 flex-col gap-1 rounded-2xl border border-dashed border-border p-4 text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:border-primary/50 hover:text-foreground",
               alignRight ? "items-end text-right" : "items-start text-left"
