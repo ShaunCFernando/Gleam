@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BadgeCheck, FlaskConical, Layers, Leaf, ShieldHalf } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -106,7 +106,9 @@ export default function About() {
 
   const heroRef = useRef(null);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroImageY = useTransform(heroProgress, [0, 1], ["-6%", "6%"]);
+  // Mirrors ScrollBottleScene's reduced-motion handling: no scroll-linked image drift.
+  const reduceMotion = useReducedMotion();
+  const heroImageY = useTransform(heroProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
 
   return (
     <div>

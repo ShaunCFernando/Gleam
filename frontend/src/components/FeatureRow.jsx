@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 import { cn } from "@/lib/utils";
@@ -16,7 +16,9 @@ export default function FeatureRow({
 }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  // Mirrors ScrollBottleScene's reduced-motion handling: no scroll-linked drift.
+  const reduceMotion = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
 
   return (
     <div ref={ref} className="grid grid-cols-1 items-stretch lg:grid-cols-2">

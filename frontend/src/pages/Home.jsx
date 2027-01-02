@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Droplets, Flower2, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -56,7 +56,9 @@ const PILLARS_CENTER = (PILLARS.length - 1) / 2;
 function ConvergeWord({ word, index, centerIndex, scrollYProgress, mode = "enter", italic }) {
   const distance = index - centerIndex;
   const input = mode === "enter" ? [0, 0.5] : [0, 1];
-  const range = mode === "enter" ? [distance * 40, 0] : [0, distance * 30];
+  // Mirrors ScrollBottleScene's reduced-motion handling: word stays put, no scatter.
+  const reduceMotion = useReducedMotion();
+  const range = reduceMotion ? [0, 0] : mode === "enter" ? [distance * 40, 0] : [0, distance * 30];
   const x = useTransform(scrollYProgress, input, range);
   return (
     <motion.span
@@ -70,8 +72,10 @@ function ConvergeWord({ word, index, centerIndex, scrollYProgress, mode = "enter
 
 function PillarCard({ pillar, index, scrollYProgress }) {
   const distance = index - PILLARS_CENTER;
-  const x = useTransform(scrollYProgress, [0, 0.5], [distance * 60, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.4], [0, 1]);
+  // Mirrors ScrollBottleScene's reduced-motion handling: card is static and fully visible.
+  const reduceMotion = useReducedMotion();
+  const x = useTransform(scrollYProgress, [0, 0.5], reduceMotion ? [0, 0] : [distance * 60, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.4], reduceMotion ? [1, 1] : [0, 1]);
   return (
     <motion.div style={{ x, opacity }}>
       <Card className="h-full">
@@ -149,10 +153,12 @@ function FeaturedProducts() {
 
 export default function Home() {
   const navigate = useNavigate();
+  // Mirrors ScrollBottleScene's reduced-motion handling: no scroll-linked image drift.
+  const reduceMotion = useReducedMotion();
 
   const heroRef = useRef(null);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroImageY = useTransform(heroProgress, [0, 1], ["-6%", "6%"]);
+  const heroImageY = useTransform(heroProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
 
   const pillarsRef = useRef(null);
   const { scrollYProgress: pillarsProgress } = useScroll({ target: pillarsRef, offset: ["start end", "end center"] });
@@ -162,7 +168,7 @@ export default function Home() {
     target: hydrationRef,
     offset: ["start end", "start center"],
   });
-  const hydrationImageY = useTransform(hydrationProgress, [0, 1], ["-6%", "6%"]);
+  const hydrationImageY = useTransform(hydrationProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
 
   const heroLine1 = ["Korean", "skincare,"];
   const heroLine2 = ["translated", "for", "you."];
